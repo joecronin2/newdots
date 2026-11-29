@@ -1,18 +1,20 @@
 // Joe's dvorak. Loaded as `custom` via /usr/share/X11/xkb/symbols/custom -> this file (fcitx5 group "Default").
-// Left shift  = Shift + glyph key: gives the glyph on keys that have one (þ æ か し), normal Shift everywhere else
+// Left shift  = glyph layer ONLY (level 3): glyph on keys that have one (þ æ か し), nothing on other keys
+// Left + right shift = level 4: second glyph layer, free to fill (currently same glyph as level 3)
 // Right shift = plain Shift (capitals on glyph keys: T A K S), on the z key (AB10); q moved to the RTSH key, z to q's spot (AD06)
 partial alphanumeric_keys
 xkb_symbols "dvcustom" {
 
     name[Group1]= "English (Dvorak custom)";
 
+    // every key in this file gets 4 levels; keys without a level 3/4 symbol give nothing under left shift
+    key.type[Group1]= "FOUR_LEVEL";
+
     // shift split
     virtual_modifiers LevelThree;
-    // presses Shift AND LevelThree: two-level keys ignore LevelThree -> normal shifted char,
-    // FOUR_LEVEL glyph keys see Shift+LevelThree -> level 4 = glyph
-    key <LFSH>	{ type= "ONE_LEVEL", symbols[Group1]= [ ISO_Level3_Shift ],
-                  actions[Group1]= [ SetMods(modifiers= Shift+LevelThree) ] };
-    key <AB10>	{ type= "ONE_LEVEL", [ Shift_R ] };
+    key <LFSH>	{ type[Group1]= "ONE_LEVEL", symbols[Group1]= [ ISO_Level3_Shift ],
+                  actions[Group1]= [ SetMods(modifiers= LevelThree) ] };
+    key <AB10>	{ type[Group1]= "ONE_LEVEL", [ Shift_R ] };
     modifier_map Mod5  { <LFSH> };
     modifier_map Shift { <AB10> };
 
@@ -31,15 +33,15 @@ xkb_symbols "dvcustom" {
     key <AE12>	{[bracketright,  braceright ]};
 
     key <AD01>	{[ semicolon,    colon      ]};
-    key <AD02>	{[apostrophe,    quotedbl   ]};
+    key <AD02>	{ type= "FOUR_LEVEL", [ thorn, quotedbl, NoSymbol, apostrophe ] };  // þ (picks Q1), " rshift, ' both shifts
     key <AD03>	{[    period,    greater    ]};
     key <AD04>	{[         p,    P          ]};
     key <AD05>	{[         y,    Y          ]};
     key <AD06>	{[         z,    Z          ]};
     key <AD07>	{[         f,    F          ]};
-    key <AD08>	{[         g,    G          ]};
-    key <AD09>	{[         r,    R          ]};
-    key <AD10>	{[         l,    L          ]};
+    key <AD08>	{[         l,    L          ]};
+    key <AD09>	{ type= "FOUR_LEVEL", [ r, R, U3005, U3005 ] };  // 々 repeat (tokidoki)
+    key <AD10>	{ type= "FOUR_LEVEL", [ g, G, U100000, U100000 ] };  // joe glyph 1 (font/joe.otf)
     key <AD11>	{[     slash,    question   ]};
     key <AD12>	{[     equal,    plus       ]};
 
@@ -47,11 +49,11 @@ xkb_symbols "dvcustom" {
     key <AC01>	{ type= "FOUR_LEVEL", [ a, A, ae,    ae    ] };
     key <AC02>	{[         o,    O          ]};
     key <AC03>	{[         e,    E          ]};
-    key <AC04>	{[         i,    I          ]};
+    key <AC04>	{ type= "FOUR_LEVEL", [ i, I, U100002, U100002 ] };  // self (joe.otf), was ᴁ
     key <AC05>	{[         u,    U          ]};
     key <AC06>	{[         d,    D          ]};
     key <AC07>	{[         h,    H          ]};
-    key <AC08>	{ type= "FOUR_LEVEL", [ t, T, thorn, thorn ] };
+    key <AC08>	{[         t,    T          ]};
     key <AC09>	{[         n,    N          ]};
     key <AC10>	{ type= "FOUR_LEVEL", [ s, S, U3057, U3057 ] };  // し
     key <AC11>	{[     minus,    underscore ]};
